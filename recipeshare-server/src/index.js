@@ -11,24 +11,31 @@ import mongoose from "mongoose";
 // ✅ Initialize Express first
 const app = express();
 
-const mongoURI = process.env.MONGO_URI || "mongodb://localhost:27017/recipeshare";
+console.log("🚀 RecipeShare Node.js version:", process.version);
 
-mongoose.connect(mongoURI)
+const mongoURI =
+  process.env.MONGO_URI || "mongodb://localhost:27017/recipeshare";
+
+mongoose
+  .connect(mongoURI)
   .then(() => {
     console.log("✅ Connected to MongoDB");
     console.log("📊 Database:", mongoose.connection.db.databaseName);
-    console.log("🔗 Connection URL:", mongoURI.replace(/\/\/[^:]+:[^@]+@/, "//***:***@"));
+    console.log(
+      "🔗 Connection URL:",
+      mongoURI.replace(/\/\/[^:]+:[^@]+@/, "//***:***@"),
+    );
   })
   .catch((err) => {
     console.error("❌ MongoDB connection error:", err);
   });
 
-mongoose.connection.on('error', (err) => {
-  console.error('❌ MongoDB connection error:', err);
+mongoose.connection.on("error", (err) => {
+  console.error("❌ MongoDB connection error:", err);
 });
 
-mongoose.connection.on('disconnected', () => {
-  console.log('⚠️ MongoDB disconnected');
+mongoose.connection.on("disconnected", () => {
+  console.log("⚠️ MongoDB disconnected");
 });
 
 const __filename = fileURLToPath(import.meta.url);
@@ -71,7 +78,7 @@ if (allowAllCors) {
       if (allowed) callback(null, true);
       else callback(new Error("CORS: Origin not allowed"), false);
     },
-    credentials: true
+    credentials: true,
   });
   app.use(corsSelective);
   app.options("*", corsSelective);
@@ -89,8 +96,9 @@ app.get("/", (req, res) => {
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
-    mongodb: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
-    database: mongoose.connection.db?.databaseName || "unknown"
+    mongodb:
+      mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+    database: mongoose.connection.db?.databaseName || "unknown",
   });
 });
 
@@ -105,7 +113,7 @@ app.get("/api/test", async (req, res) => {
     res.json({
       users: userCount,
       recipes: recipeCount,
-      mongodb: "working"
+      mongodb: "working",
     });
   } catch (error) {
     console.error("Test endpoint error:", error);
