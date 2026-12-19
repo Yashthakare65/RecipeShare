@@ -11,8 +11,6 @@ import mongoose from "mongoose";
 // ✅ Initialize Express first
 const app = express();
 
-console.log("🚀 RecipeShare Node.js version:", process.version);
-
 const mongoURI =
   process.env.MONGO_URI || "mongodb://localhost:27017/recipeshare";
 
