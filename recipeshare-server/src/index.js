@@ -7,7 +7,9 @@ import { ENV } from "./config.js";
 import authRouter from "./routes/auth.js";
 import recipesRouter from "./routes/recipes.js";
 import mongoose from "mongoose";
+import dns from "node:dns";
 
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 // ✅ Initialize Express first
 const app = express();
 
