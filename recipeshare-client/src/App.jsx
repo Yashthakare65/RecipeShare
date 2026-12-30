@@ -154,7 +154,12 @@ export default function App() {
     <AuthProvider>
       <Nav />
 
-      <main className="container" style={{ paddingTop: 16 }}>
+      <main
+        className={
+          window.location.pathname === "/" ? "home-route-shell" : "container"
+        }
+        style={{ paddingTop: window.location.pathname === "/" ? 0 : 16 }}
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/recipe/:id" element={<RecipeDetail />} />
